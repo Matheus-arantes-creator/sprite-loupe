@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite Loupe · Sprite sheet preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111320;color:#f4f2ff;font:16px system-ui}main{max-width:920px;margin:auto;padding:clamp(14px,4vw,40px)}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,6vw,46px);margin:0;letter-spacing:-.05em}h1 span{color:#fac956}
+p,footer,small{color:#bcc2dd;line-height:1.55}a{color:#8eead8}
+section{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}
+aside{background:#20243a;border-radius:20px;padding:16px;min-width:0}
+#stage{display:grid;place-items:center;background:repeating-conic-gradient(#292d45 0 25%,#333852 0 50%) 0/28px 28px;aspect-ratio:1.2;border-radius:12px}
+canvas{width:64%;max-height:240px;object-fit:contain;image-rendering:pixelated}
+button,.load,input,select{border-radius:9px;background:#373e5e;color:inherit;font:inherit;padding:10px 12px;border:1px solid transparent;min-width:0}
+button,.load,select{cursor:pointer}button:hover,.load:hover{filter:brightness(1.15)}
+.load,#play{background:#fac956;color:#131526;font-weight:700}.load:focus-within{outline:3px solid white}
+#file{width:1px;height:1px;position:absolute;opacity:0;padding:0}
+input[type=range]{width:100%;accent-color:#fac956;padding:0;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid label{font-size:14px;color:#d7d9ef}.grid input,.grid select{display:block;width:100%;margin-top:6px;color:white;font-size:16px}
+#note{min-height:42px;color:#9debd5;overflow-wrap:anywhere}#note.bad{color:#ffc6ae}
+pre{background:#0b0e19;color:#bdeed8;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace;padding:16px;border-radius:12px}
+footer{margin-top:22px;font-size:14px}button:disabled{opacity:.5}h2{font-size:19px}
+@media(max-width:660px){section{grid-template-columns:1fr;gap:12px}#stage{aspect-ratio:1.6}canvas{max-height:160px}aside{padding:12px}nav{gap:6px}button{padding:9px}}
+</style>
+<main>
+<header><h1>Sprite <span>Loupe</span></h1><label class="load">Open sheet<input id="file" type="file" accept="image/png,image/webp"></label></header>
+<p>Check the timing of a PNG or WebP sprite sheet. Your files stay in this browser.</p>
+<section>
+<aside>
+<div id="stage"><canvas aria-label="Current animation frame" width="32" height="32"></canvas></div>
+<input type="range" aria-label="Frame" id="scrub" min="1" max="78" value="1">
+<nav><button id="back" aria-label="Previous frame">←</button><button id="play">Play</button><button id="next" aria-label="Next frame">→</button><output id="pos">1 / 78</output></nav>
+</aside>
+<aside><nav><b>Sheet settings</b><button id="reset">Load sample</button></nav>
+<p id="note" role="status">Loading sample…</p>
+<div class="grid">
+<label>Columns<input id="cols" type="number" min="1" max="4096" value="13"></label>
+<label>Rows<input id="rows" type="number" min="1" max="4096" value="6"></label>
+<label>Frames per second<input id="fps" type="number" min="1" max="120" value="30"></label>
+<label>Frames to play<input id="count" type="number" min="1" value="78"></label>
+<label>Background<select id="bg"><option value="">Checkerboard</option><option value="#fafafa">White</option><option value="#101010">Black</option></select></label>
+<label>Playback<select id="loop"><option value="once">Once</option><option value="repeat">Loop</option></select></label>
+</div></aside>
+</section>
+<nav><h2>Canvas frame renderer</h2><button id="copy">Copy code</button></nav>
+<pre id="code"></pre>
+<small>Use a loaded image as <b>sheet</b> and a 2D canvas context as <b>ctx</b>. Frame indices start at zero. The grid reads left to right with no margins or spacing. Changing the grid resets the frame count.</small>
+<footer><span>Odysseus IA · Built with AI assistance</span><a href="https://odysseusia.itch.io/starling?utm_source=sprite_loupe&amp;utm_medium=sample" target="_blank" rel="noopener">Starling sample &amp; larger sheets ↗</a></footer>
+</main>
+<script src="viewer.js"></script></html>
