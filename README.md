@@ -2,6 +2,8 @@
 
 Preview PNG and WebP sprite sheets in the browser and copy a matching JavaScript Canvas frame renderer. Step through the animation, check transparency against light or dark backgrounds, or skip empty cells at the end of a sheet.
 
+[Open the browser demo](https://matheus-arantes-creator.github.io/sprite-loupe/) · [Download ZIP](https://github.com/Matheus-arantes-creator/sprite-loupe/archive/refs/heads/main.zip)
+
 **Run locally** · Download this repository as a ZIP, extract it and open `index.html`. No install or account needed. The viewer reads your sheet locally and makes no upload requests.
 
 ## Try a sheet
